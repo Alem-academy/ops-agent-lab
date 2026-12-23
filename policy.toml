@@ -1,0 +1,20 @@
+# Who may call what. Reads run; writes wait for a human; destructive tools are denied to the agent.
+
+[roles.agent]
+allow = [
+    "search_counterparties",
+    "get_stock",
+    "list_orders",
+    "list_invoices",
+    "get_order",
+    "create_order",
+    "cancel_order",
+]
+deny = ["delete_order", "issue_refund"]
+approval = ["create_order", "cancel_order"]
+
+[roles.agent.limits.create_order]
+max_total = 500000
+
+[roles.manager]
+allow = ["*"]
